@@ -1,12 +1,20 @@
-import { useSelector } from 'react-redux';
 import { useGetUsersQuery } from '../users/userApiSlice';
 import EditNoteForm from './EditNoteForm';
 import { useParams } from 'react-router-dom';
-import { selectNoteById } from './notesApiSlice';
+import { useGetNotesQuery } from './notesApiSlice';
+import useAuth from '../../hooks/useAuth';
+import { PulseLoader } from 'react-spinners';
 
 const EditNote = () => {
   const { id } = useParams();
-  const note = useSelector((state) => selectNoteById(state, id));
+
+  const { username, isAdmin, isManger } = useAuth();
+
+  const { note } = useGetNotesQuery('notesList', {
+    selectFromResult: ({ data }) => {
+      data?.entities[id];
+    },
+  });
 
   const { users } = useGetUsersQuery('usersList', {
     selectFromResult: ({ data }) => ({
@@ -14,12 +22,15 @@ const EditNote = () => {
     }),
   });
 
-  const content =
-    note && users?.length ? (
-      <EditNoteForm note={note} users={users} />
-    ) : (
-      <p>Loading...</p>
-    );
+  if (!note || !users?.length) return <PulseLoader color="#fff" />;
+
+  if (!isManger || !isAdmin) {
+    if (note.username !== username) {
+      return <p className="errmsg">No access</p>;
+    }
+  }
+
+  const content = <EditNoteForm note={note} users={users} />;
 
   return content;
 };

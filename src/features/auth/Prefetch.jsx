@@ -6,15 +6,12 @@ import { Outlet } from 'react-router-dom';
 
 const Prefetch = () => {
   useEffect(() => {
-    console.log('subscribing');
-    const notes = store.dispatch(noteApiSlice.endpoints.getNotes.initiate());
-    const users = store.dispatch(userApiSlice.endpoints.getUsers.initiate());
-
-    return () => {
-      console.log('unsubscribing');
-      notes.unsubscribe();
-      users.unsubscribe();
-    };
+    store.dispatch(
+      noteApiSlice.util.prefetch('getNotes', 'notesList', { force: true }),
+    );
+    store.dispatch(
+      userApiSlice.util.prefetch('getUsers', 'userList', { force: true }),
+    );
   }, []);
 
   return <Outlet />;

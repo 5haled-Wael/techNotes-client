@@ -1,5 +1,6 @@
 import { useGetUsersQuery } from '../users/userApiSlice';
 import NewNoteForm from './NewNoteForm';
+import { PulseLoader } from 'react-spinners';
 
 const NewNote = () => {
   const { users } = useGetUsersQuery('usersList', {
@@ -8,13 +9,10 @@ const NewNote = () => {
     }),
   });
 
-  const content = users?.length ? (
-    <NewNoteForm users={users} />
-  ) : (
-    <p>Loading...</p>
-  );
+  if (!users?.length) return <PulseLoader color="#fff" />;
+
+  const content = <NewNoteForm users={users} />;
 
   return content;
 };
-
 export default NewNote;

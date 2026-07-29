@@ -32,7 +32,15 @@ const NewNoteForm = ({ users }) => {
   const onSaveNoteClicked = async (e) => {
     e.preventDefault();
     if (canSave) {
-      await addNewNote({ user: userId, title, text });
+      try {
+        await addNewNote({ user: userId, title, text }).unwrap();
+        setTitle('');
+        setText('');
+        setUserId('');
+        navigate('/dash/notes');
+      } catch (err) {
+        console.error('Failed to save note:', err);
+      }
     }
   };
 

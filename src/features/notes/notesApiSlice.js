@@ -11,10 +11,12 @@ const initialState = noteAdapter.getInitialState();
 export const noteApiSlice = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getNotes: builder.query({
-      query: () => '/notes',
-      validateStatus: (response, result) => {
-        return response.status === 200 && !result.isError;
-      },
+      query: () => ({
+        url: '/notes',
+        validateStatus: (response, result) => {
+          return response.status === 200 && !result.isError;
+        },
+      }),
       transformResponse: (responseData) => {
         const loadedNotes = responseData.map((note) => {
           note.id = note._id;
@@ -69,7 +71,8 @@ export const {
 } = noteApiSlice;
 
 // return the query result object
-export const selectNotesResult = noteApiSlice.endpoints.getNotes.select();
+export const selectNotesResult =
+  noteApiSlice.endpoints.getNotes.select('notesList');
 
 // create memorized selector
 const selectNotesData = createSelector(

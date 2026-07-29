@@ -7,10 +7,12 @@ const initialState = userAdapter.getInitialState();
 export const userApiSlice = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getUsers: builder.query({
-      query: () => '/users',
-      validateStatus: (response, result) => {
-        return response.status === 200 && !result.isError;
-      },
+      query: () => ({
+        url: '/users',
+        validateStatus: (response, result) => {
+          return response.status === 200 && !result.isError;
+        },
+      }),
       transformResponse: (responseData) => {
         const loadedUsers = responseData.map((user) => {
           user.id = user._id;
@@ -67,7 +69,8 @@ export const {
 } = userApiSlice;
 
 // return the query result object
-export const selectUsersResult = userApiSlice.endpoints.getUsers.select();
+export const selectUsersResult =
+  userApiSlice.endpoints.getUsers.select('userList');
 
 // create memorized selector
 const selectUsersData = createSelector(
