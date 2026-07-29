@@ -17,7 +17,7 @@ const PersistLogin = () => {
     useRefreshMutation();
 
   useEffect(() => {
-    if (effectRan.current === true || process.env.NODE_ENV !== 'development') {
+    if (effectRan.current === true || import.meta.env.PROD) {
       // React 18 Strict Mode
 
       const verifyRefreshToken = async () => {
