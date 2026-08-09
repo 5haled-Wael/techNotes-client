@@ -1,16 +1,40 @@
-# React + Vite
+# TechNotes Client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React admin/employee client for the TechNotes note-tracking API. It provides a public entry page, login, a protected dashboard, note management, and role-restricted user management.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Login with persisted/refreshable authentication flow and logout.
+- Notes list, create, edit and assignment-oriented note workflow.
+- User list/create/edit screens for authorized manager/admin roles.
+- Role-aware route guards and Redux Toolkit state management.
 
-## React Compiler
+## Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React, Vite, React Router, Redux Toolkit/React Redux, JWT decoding, Font Awesome and React Spinners.
 
-## Expanding the ESLint configuration
+## Setup
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Run `npm install` in this directory. Set `VITE_API_URL` in a local environment file to the matching TechNotes API origin, then run `npm run dev`. `npm run build` creates a production bundle. Do not commit local environment files.
+
+## Application routes
+
+| Route | Purpose |
+|---|---|
+| `/` | Public landing page |
+| `/login` | Employee login |
+| `/dash` | Protected dashboard/welcome |
+| `/dash/notes` | Notes list |
+| `/dash/notes/new` | Create a note |
+| `/dash/notes/:id` | Edit a note |
+| `/dash/users` | User management, restricted by role |
+| `/dash/users/new` | Create a user, restricted by role |
+| `/dash/users/:id` | Edit a user, restricted by role |
+
+Role behavior and product requirements are also summarized in `UserStories.md`. The matching API repository is expected to provide `/auth`, `/users`, and `/notes` routes.
+
+## Main structure
+
+`src/features/` contains auth, notes and users flows; `src/components/` contains shared layout and guards; `src/app/` and `src/api/` hold application/store and API setup; `src/config/` defines roles and configuration.
+
+No automated test script is defined in the current package manifest.
