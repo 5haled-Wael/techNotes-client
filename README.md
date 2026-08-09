@@ -31,7 +31,11 @@ Run `npm install` in this directory. Set `VITE_API_URL` in a local environment f
 | `/dash/users/new` | Create a user, restricted by role |
 | `/dash/users/:id` | Edit a user, restricted by role |
 
-Role behavior and product requirements are also summarized in `UserStories.md`. The matching API repository is expected to provide `/auth`, `/users`, and `/notes` routes.
+Role behavior and product requirements are also summarized in `UserStories.md`.
+
+## Related API repository
+
+This client is designed to work with the [TechNotes API](https://github.com/5haled-Wael/techNotes), a separate Express/Mongoose repository that provides the `/auth`, `/users`, and `/notes` routes. Set `VITE_API_URL` to the API origin when running the client.
 
 ## Main structure
 
