@@ -1,4 +1,4 @@
-import { store } from '../../App/store';
+import { store } from '../../app/store';
 import { noteApiSlice } from '../notes/notesApiSlice';
 import { userApiSlice } from '../users/userApiSlice';
 import { useEffect } from 'react';
